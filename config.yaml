@@ -1,0 +1,35 @@
+bluetooth:
+  interface: hci0
+  default_scan_time: 6
+  l2ping:
+    min_size: 44
+    max_size: 65507
+    default_size: 600
+    default_threads: 5
+    default_duration: 30
+
+  ble:
+    interface: hci1
+    workers: 12
+    burst: 800
+    max_concurrent: 300
+
+  bredr:
+    interface: hci1
+    test_duration_ms: 3
+    test_length: "25"
+    test_payload: "00"
+
+wifi:
+  interface: wlan0
+  monitor_interface: mon0
+  tx_power_dbm: 30
+  channels:
+    2_4ghz: [1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+    5ghz: [36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136,140,144,149,153,157,161,165]
+    6ghz: [1,5,9,13,17,21,25,29,33,37,41,45,49,53,57,61,65,69,73,77,81,85,89,93,97,101,105,109,113,117,121,125,129,133,137,141,145,149,153,157,161,165,169,173,177,181,185,189,193,197,201,205,209,213,217,221,225,229,233]
+
+general:
+  require_sudo: true
+  log_level: INFO
+  clear_screen: true
